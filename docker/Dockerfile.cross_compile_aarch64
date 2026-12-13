@@ -1,5 +1,8 @@
 FROM centos:7.6.1810
 
+# CentOS 7 is EOL and mirror.centos.org is gone; use the vault for this release.
+RUN sed -i -e 's/^mirrorlist/#mirrorlist/g' -e 's|^#baseurl=http://mirror.centos.org/centos/$releasever/|baseurl=https://vault.centos.org/7.6.1810/|g' /etc/yum.repos.d/CentOS-Base.repo
+
 ARG gcc_version=10.2-2020.11
 ENV GCC_VERSION $gcc_version
 ENV SOURCE_DIR /root/source
